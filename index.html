@@ -1,0 +1,93 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كل سنة وإنتم طيبين ٢٠٢٧</title><meta property="og:title" content="كل سنة وإنتم طيبين ٢٠٢٧"><meta property="og:description" content="تهنئة خدمة أول الشهداء استفانوس للشباب بقوص">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#07103a;--r:#b3132b;--g:#f2b84b;--c:#fff6e3}*{box-sizing:border-box}
+body{margin:0;background:var(--n);color:#fff;font:500 16px/1.8 Cairo,Tahoma,sans-serif;text-align:center;overflow-x:hidden}
+section{max-width:460px;margin:auto;padding:44px 18px}h1{font-size:32px;margin:8px 0;color:var(--g)}h2{font-size:24px;margin:0 0 12px;color:var(--g)}
+button,.b{font:800 16px Cairo,Tahoma;border:0;border-radius:12px;padding:11px 18px;margin:5px;background:var(--g);color:var(--n);cursor:pointer;text-decoration:none;display:inline-block}
+button.s{background:transparent;color:#fff;border:2px solid #ffffff55}button.on{background:var(--r);color:#fff;border-color:var(--r)}
+input[type=text]{width:100%;font:500 17px Cairo,Tahoma;padding:12px;border-radius:12px;border:2px solid var(--g);background:var(--c);margin-bottom:8px;text-align:center}
+input[type=range]{width:100%}#tk{border:2px solid var(--g)}canvas{max-width:100%;border-radius:16px;display:block;margin:10px auto}[hidden]{display:none!important}
+#intro,#env{position:fixed;inset:0;z-index:9;background:radial-gradient(circle at 50% 40%,#14247a,#020620 75%);transition:opacity .9s}
+#gl{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0;margin:0;touch-action:none}
+#intro p{position:absolute;bottom:calc(90px + env(safe-area-inset-bottom));width:100%;pointer-events:none;font-weight:800}
+#skip{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap}
+#env{display:grid;place-content:center;padding:24px}.card{background:var(--c);color:var(--n);border-radius:18px;padding:24px;border:3px double var(--g);max-width:400px}
+.q{font:700 22px/2 Amiri,serif}.logo{width:190px}.count{display:flex;justify-content:center;gap:8px;direction:rtl}.count div{background:#ffffff14;border-radius:12px;min-width:70px;padding:8px}.count b{display:block;font-size:26px}
+#wipe{position:relative;height:230px;border-radius:18px;overflow:hidden;background:var(--c);color:var(--n);display:grid;place-items:center;padding:16px}
+#snow{position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:none}#qr{width:200px;background:#fff;padding:10px;border-radius:12px;margin:10px auto;display:block}
+footer{background:#111827;padding:30px 18px calc(30px + env(safe-area-inset-bottom))}footer img{vertical-align:middle;margin:8px;max-width:60%}
+</style></head><body>
+<div id="intro"><canvas id="gl"></canvas><p id="hint">حط صباعك واستنى… ولمّ النجمة</p><button id="skip" class="s">ادخل على طول</button></div>
+<div id="env" hidden><div class="card"><img src="logo.png" width="90" alt=""><h2 style="color:var(--r)" id="eto"></h2><div class="q" id="ev"></div><p id="efrom"></p><button id="open">ادخل الموقع</button></div></div>
+
+<section><img class="logo" src="logo.png" alt="لوجو الخدمة"><h1>كل سنة وإنتم طيبين<br>٢٠٢٧</h1><p>من خدمة أول الشهداء استفانوس للشباب بقوص</p><div class="q">«كللت السنة بجودك، وآثارك تقطر دسمًا»</div><small>مزمور ٦٥: ١١</small><div class="count" id="count"></div></section>
+
+<section><h2>تذكرتك لـ ٢٠٢٧</h2><input type="text" id="name" maxlength="24" placeholder="اكتب اسمك">
+<div id="styles"><button class="s on">قطر الصعيد</button><button class="s">جواب</button><button class="s">نتيجة الحيطة</button></div><canvas id="tk" width="900" height="760"></canvas><button id="next">آية تانية</button><button id="savetk">احفظ أو ابعت</button></section>
+
+<section><h2>آيتك ورا التلج</h2><div id="wipe"><div><div class="q" id="wv"></div><small id="wr"></small></div><canvas id="snow"></canvas></div><button id="again">آية جديدة</button></section>
+
+<section><h2>ابعت معايدة لصاحبك</h2><input type="text" id="to" maxlength="30" placeholder="اسم صاحبك"><input type="text" id="from" maxlength="30" placeholder="اسمك"><button id="make">اعمل اللينك و QR</button>
+<div id="out" hidden><img id="qr" alt="QR"><a class="b" id="wa" target="_blank">ابعت واتساب</a><button id="copy">انسخ اللينك</button></div></section>
+
+<section><h2>صورتك بإطار ٢٠٢٧</h2><label class="b">اختار صورة<input type="file" id="file" accept="image/*" hidden></label><div id="studio" hidden><canvas id="ph" width="1080" height="1350" style="touch-action:none"></canvas><p>حرّك الصورة بصباعك، وكبّرها من الشريط</p><input type="range" id="zoom" min="1" max="3" step=".01" value="1">
+<button class="s on" data-c="#b3132b">أحمر</button><button class="s" data-c="#07103a">أزرق</button><button class="s" data-c="#b98212">دهبي</button><br><button id="saveph">احفظ الصورة</button></div></section>
+
+<section><h2>شارك الموقع</h2><img id="qr2" alt="QR الموقع" style="width:200px;background:#fff;padding:10px;border-radius:12px"><br><button id="share">شارك</button></section>
+<footer><p>إهداء من شركة بيكسليارو PixelYaro<br>إلى خدمة أول الشهداء استفانوس للشباب بقوص</p><img src="logo.png" width="90" alt=""><img src="pixel.jpg" width="240" alt="PixelYaro"><p><small>تنفيذ شركة بيكسليارو PixelYaro</small></p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const $=s=>document.getElementById(s),V=[
+['ليعطك حسب قلبك، ويتمم كل رأيك','مزمور ٢٠: ٤'],['إنما خير ورحمة يتبعانني كل أيام حياتي','مزمور ٢٣: ٦'],['أعلمك وأرشدك الطريق التي تسلكها. أنصحك. عيني عليك','مزمور ٣٢: ٨'],['كللت السنة بجودك، وآثارك تقطر دسمًا','مزمور ٦٥: ١١'],['الرب يحفظ خروجك ودخولك من الآن وإلى الدهر','مزمور ١٢١: ٨'],['الرب سائر أمامك. هو يكون معك. لا يهملك ولا يتركك','تثنية ٣١: ٨'],['وأما منتظرو الرب فيجددون قوة','إشعياء ٤٠: ٣١'],['لا تخف لأني معك. لا تتلفت لأني إلهك','إشعياء ٤١: ١٠'],['هأنذا صانع أمرًا جديدًا. الآن ينبت','إشعياء ٤٣: ١٩'],['مراحمه لا تزول. هي جديدة في كل صباح. كثيرة أمانتك','مراثي إرميا ٣: ٢٢-٢٣'],['الأشياء العتيقة قد مضت، هوذا الكل قد صار جديدًا','٢ كورنثوس ٥: ١٧']];
+const rnd=()=>Math.random()*V.length|0, ar=n=>n.toLocaleString('ar-EG',{useGrouping:false});
+// countdown: midnight Cairo (UTC+2)
+const T=Date.UTC(2026,11,31,22);function tick(){let s=Math.floor((T-Date.now())/1000);$('count').innerHTML=s<=0?'<h2>🎉 سنة جديدة سعيدة!</h2>':[['ساعة',s/3600|0],['دقيقة',s%3600/60|0],['ثانية',s%60]].map(x=>`<div><b>${ar(x[1])}</b>${x[0]}</div>`).join('')}tick();setInterval(tick,1000);
+// friend greeting
+const P=new URLSearchParams(location.hash.slice(1));
+function enter(){const i=$('intro');if(i.done)return;i.done=1;i.style.opacity=0;if(P.get('to')){const v=V[(+P.get('v')||0)%V.length];$('eto').textContent='كل سنة وإنت طيب يا '+P.get('to');$('ev').textContent='«'+v[0]+'»';$('efrom').textContent=v[1]+(P.get('from')?' — من: '+P.get('from'):'');$('env').hidden=false}setTimeout(()=>i.hidden=true,900)}
+$('skip').onclick=enter;$('open').onclick=()=>$('env').hidden=true;
+// 3D star
+try{const R=new THREE.WebGLRenderer({canvas:$('gl'),alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);C.position.z=9;
+const N=2200,a=new Float32Array(N*3),b=new Float32Array(N*3),p=new Float32Array(N*3);
+const pts=[...Array(10)].map((_,i)=>{const r=i%2?.9:2.4,t=i*Math.PI/5+Math.PI/2;return[r*Math.cos(t),r*Math.sin(t)]});
+for(let i=0;i<N;i++){a.set([(Math.random()-.5)*16,(Math.random()-.5)*22,(Math.random()-.5)*10],i*3);const k=Math.random()*10|0,A=pts[k],B=pts[(k+1)%10],t=Math.random(),s=Math.sqrt(Math.random()),x=(A[0]+(B[0]-A[0])*t)*s,y=(A[1]+(B[1]-A[1])*t)*s;b.set([x,y,(Math.random()-.5)*(1-s)*2.2],i*3)}
+const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(p,3));const M=new THREE.Points(G,new THREE.PointsMaterial({color:0xffd27a,size:.07,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(M);
+let h=0,k=0,fly=0,last=performance.now();$('gl').onpointerdown=()=>h=1;onpointerup=onpointercancel=()=>h=0;$('gl').oncontextmenu=e=>e.preventDefault();
+(function f(now){const d=Math.min((now-last)/1000,.05)||0;last=now;if(!fly){k=Math.max(0,Math.min(1,k+(h?d/1.8:-d/3)));if(k>=1){fly=1;$('hint').textContent='٢٠٢٧ ✨';navigator.vibrate&&navigator.vibrate(60)}}else{fly+=d;if(fly>1.6)C.position.z-=d*14;if(C.position.z<.5)enter()}
+const e=k*k*(3-2*k);for(let i=0;i<N*3;i++)p[i]=a[i]+(b[i]-a[i])*e;G.attributes.position.needsUpdate=true;M.rotation.y=Math.sin(now/900)*.45*e+(1-e)*now/9000;R.render(S,C);if(!$('intro').hidden)requestAnimationFrame(f)})(last)
+}catch(e){$('hint').textContent='كل سنة وإنتم طيبين'}
+// save/share
+function save(c,n){c.toBlob(async b=>{const f=new File([b],n,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()})}
+const logo=new Image(),pix=new Image();logo.src='logo.png';pix.src='pixel.jpg';
+function txt(x,t,y,s,c,f,X=450){x.fillStyle=c;x.font=`${s}px ${f||'Cairo'}`;x.textAlign='center';x.direction='rtl';x.fillText(t,X,y)}
+function wrap(x,t,y,s,c){x.font=`700 ${s}px Amiri`;let l='',L=[];for(const w of t.split(' ')){if(x.measureText(l+w).width>700&&l){L.push(l);l=''}l+=w+' '}L.push(l);L.forEach((v,i)=>txt(x,v.trim(),y+i*s*1.6,s,c,'Amiri'))}
+// tickets
+let st=0,vi=rnd();function tk(){const c=$('tk'),x=c.getContext('2d'),n=$('name').value.trim()||'........',bg=['#fff6e3','#f7f9ff','#ffffff'][st],m=['#07103a','#1b3f9c','#b3132b'][st];x.fillStyle=bg;x.fillRect(0,0,900,760);x.fillStyle=m;x.fillRect(0,0,900,170);
+txt(x,['قطر الصعيد: ٢٠٢٦ ← ٢٠٢٧','جواب بعلم الوصول','١ يناير ٢٠٢٧'][st],108,52,'#fff');
+if(st==1){x.strokeStyle='#b3132b';x.lineWidth=18;x.setLineDash([50,30]);x.strokeRect(9,9,882,742);x.setLineDash([])}
+txt(x,['الراكب','إلى الغالي','سنة جديدة باسم'][st],240,32,'#777');txt(x,n,310,56,m);wrap(x,'«'+V[vi][0]+'»',420,44,'#07103a');txt(x,V[vi][1],610,30,'#b3132b');
+if(st==0){x.setLineDash([12,12]);x.strokeStyle='#999';x.beginPath();x.moveTo(0,640);x.lineTo(900,640);x.stroke();x.setLineDash([])}
+logo.complete&&x.drawImage(logo,40,645,95,109);txt(x,'خدمة أول الشهداء استفانوس للشباب بقوص',712,28,'#07103a',0,500)}
+[...$('styles').children].forEach((b,i,A)=>b.onclick=()=>{A.forEach(o=>o.classList.remove('on'));b.classList.add('on');st=i;tk()});
+$('name').oninput=tk;$('next').onclick=()=>{vi=(vi+1)%V.length;tk()};$('savetk').onclick=()=>save($('tk'),'ticket-2027.png');
+// snow wipe
+function snow(){const v=V[rnd()];$('wv').textContent='«'+v[0]+'»';$('wr').textContent=v[1];const c=$('snow');c.width=$('wipe').clientWidth;c.height=230;const x=c.getContext('2d');x.fillStyle='#cfe0f5';x.fillRect(0,0,c.width,230);for(let i=0;i<500;i++){x.fillStyle='#fff';x.beginPath();x.arc(Math.random()*c.width,Math.random()*230,Math.random()*4,0,7);x.fill()}txt(x,'امسح التلج بصباعك',125,22,'#07103a',0,c.width/2)}
+$('snow').onpointermove=$('snow').onpointerdown=e=>{if(e.pointerType=='mouse'&&!e.buttons)return;const c=e.target,r=c.getBoundingClientRect(),x=c.getContext('2d');x.globalCompositeOperation='destination-out';x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,28,0,7);x.fill()};$('again').onclick=snow;
+// links + QR
+const base=location.href.split('#')[0],QR=t=>{const q=qrcode(0,'L');q.addData(t);q.make();return q.createDataURL(5,8)};let url='';
+$('make').onclick=()=>{if(!$('to').value.trim()){$('to').focus();return}url=base+'#'+new URLSearchParams({to:$('to').value.trim(),from:$('from').value.trim(),v:rnd()});$('qr').src=QR(url);$('wa').href='https://wa.me/?text='+encodeURIComponent('🎉 ليك معايدة، افتحها:\n'+url);$('out').hidden=false};
+const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>b.textContent='اتنسخ ✓').catch(()=>prompt('انسخ اللينك',t));
+$('copy').onclick=e=>copy(url,e.target);$('share').onclick=e=>navigator.share?navigator.share({title:document.title,url:base}).catch(()=>{}):copy(base,e.target);try{$('qr2').src=QR(base)}catch(e){}
+// photo studio
+let im,col='#b3132b',ox=0,oy=0,pt;function ph(){if(!im)return;const x=$('ph').getContext('2d'),s=Math.max(1080/im.width,1350/im.height)*$('zoom').value,w=im.width*s,h=im.height*s;ox=Math.max(-(w-1080)/2,Math.min((w-1080)/2,ox));oy=Math.max(-(h-1350)/2,Math.min((h-1350)/2,oy));x.drawImage(im,(1080-w)/2+ox,(1350-h)/2+oy,w,h);x.strokeStyle=col;x.lineWidth=44;x.strokeRect(22,22,1036,1306);x.fillStyle=col;x.fillRect(0,1150,1080,200);txt(x,'كل سنة وإنتم طيبين ٢٠٢٧',1250,54,'#fff',0,620);x.drawImage(logo,60,1110,190,219)}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{im=i;ox=oy=0;$('studio').hidden=false;ph()};i.src=URL.createObjectURL(f)};$('zoom').oninput=ph;
+$('ph').onpointerdown=e=>{pt=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)};$('ph').onpointermove=e=>{if(!pt)return;const k=1080/e.target.clientWidth;ox+=(e.clientX-pt[0])*k;oy+=(e.clientY-pt[1])*k;pt=[e.clientX,e.clientY];ph()};$('ph').onpointerup=$('ph').onpointercancel=()=>pt=null;
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-c]').forEach(o=>o.classList.remove('on'));b.classList.add('on');col=b.dataset.c;ph()});$('saveph').onclick=()=>save($('ph'),'photo-2027.png');
+snow();tk();document.fonts.ready.then(()=>{tk();snow()});logo.onload=tk;
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body></html>
