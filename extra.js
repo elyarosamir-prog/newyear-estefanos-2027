@@ -75,3 +75,40 @@ $('zoom').oninput=ph;
 // share without QR, small dedication
 $('qr2').remove();$('share').insertAdjacentHTML('afterend','<a class="b" target="_blank" href="https://wa.me/?text='+encodeURIComponent('🎄 كل سنة وإنتم طيبين\n'+base)+'">واتساب</a><button id="cp2">انسخ اللينك</button>');$('cp2').onclick=e=>copy(base,e.target);
 ['Rakkas','Marhey','Lalezar','Amiri'].forEach(f=>document.fonts.load('700 40px '+f,'سنة').then(()=>{tk();ph()}));tk();
+
+// ---- v4 ----
+// music + beat
+const TR=['m1.mp3','m2.mp3','m3.mp3'],au=new Audio();au.loop=true;au.preload='none';let tr=0,an,buf,AC;
+music=x=>{on=x;if(x){if(!AC&&window.AudioContext){AC=new AudioContext();an=AC.createAnalyser();an.fftSize=256;buf=new Uint8Array(128);AC.createMediaElementSource(au).connect(an);an.connect(AC.destination)}AC&&AC.resume();if(!au.src)au.src=TR[tr];au.play().catch(()=>{on=false;$('mus').textContent='🔇'})}else au.pause();$('mus').textContent=x?'🔊':'🔇'};
+document.body.insertAdjacentHTML('beforeend','<button id="nx" aria-label="غيّر الأغنية">⏭</button><div class="notes l"><i>♪</i><i>♫</i><i>♩</i><i>♬</i></div><div class="notes r"><i>♫</i><i>♪</i><i>♬</i><i>♩</i></div>');
+$('nx').onclick=()=>{tr=(tr+1)%3;au.src=TR[tr];music(true)};
+addEventListener('click',e=>{if(!on&&!e.target.closest('#mus'))music(true)},{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(on)au.play()});
+const NT=[...document.querySelectorAll('.notes i')];let avg=0,b=0;
+(function f(t){let v=0;if(an&&on){an.getByteFrequencyData(buf);for(let i=1;i<9;i++)v+=buf[i];v/=2040}avg+=(v-avg)*.04;b=Math.max(b*.86,Math.min(1,Math.max(0,v-avg)*6));
+['xm','bg'].forEach(i=>{const c=$(i);if(c)c.style.transform=`scale(${1+b*(i=='xm'?.12:.05)}) rotate(${i=='xm'?Math.sin(t/300)*b*3:0}deg)`});
+document.documentElement.style.setProperty('--b',b.toFixed(3));NT.forEach((n,i)=>n.style.transform=on?`translateY(${Math.sin(t/350+i*2)*14-b*40*(i%2+.5)}px) scale(${1+b*.9}) rotate(${Math.sin(t/300+i)*20}deg)`:'');requestAnimationFrame(f)})(0);
+// verses: each card its own, choosable
+const cvs=K.map((_,i)=>(vi+i*3)%V.length),sec=$('tk').parentNode;
+$('tk').insertAdjacentHTML('afterend','<div><button class="s" id="pr">→</button><span id="pos"></span><button class="s" id="nxc">←</button></div><select id="sel">'+V.map((v,i)=>`<option value="${i}">${v[1]} — ${v[0].slice(0,28)}…</option>`).join('')+'</select><br>');
+const base4=card;card=(c,i,v,n)=>{const t=document.createElement('canvas');base4(t,i,v,n);c.width=1000;c.height=960;const x=c.getContext('2d');box(x,0,0,1000,260,46,'#10185a');for(let k=0;k<30;k++)star(x,(k*211)%1000,(k*71)%190+10,4+k%3*4,'#ffd27a88');x.save();x.shadowColor='#ffd27a';x.shadowBlur=40;x.drawImage(logo,415,10,170,170*logo.height/logo.width||195);x.restore();x.drawImage(t,0,200)};
+tk=()=>{vi=cvs[st];card($('tk'),st,V[vi],$('name').value.trim());$('sel').value=vi;$('pos').textContent=` ${names[st]} (${st+1} من ${names.length}) `};
+const go=i=>$('styles').children[(i+names.length)%names.length].click();$('pr').onclick=()=>go(st-1);$('nxc').onclick=()=>go(st+1);
+$('next').onclick=()=>{cvs[st]=(cvs[st]+1)%V.length;tk()};$('sel').onchange=e=>{cvs[st]=+e.target.value;tk()};
+let sx;$('tk').onpointerdown=e=>sx=e.clientX;$('tk').onpointerup=e=>{const d=e.clientX-sx;if(Math.abs(d)>45)go(st+(d>0?1:-1))};$('name').oninput=tk;
+const sn=snow;let lv=-1;snow=()=>{let k;do k=rnd();while(k==lv);lv=k;const r=Math.random;Math.random=()=>(k+.5)/V.length;const c=V[k];Math.random=r;sn();$('wv').textContent='«'+c[0]+'»';$('wr').textContent=c[1];wv=c};$('again').textContent='شباك جديد';$('again').onclick=snow;snow();
+const en=envelope;envelope=(...a)=>{en(...a);$('env').querySelector('h2').insertAdjacentHTML('beforebegin','<img src="logo.png" width="100" alt="">')};
+// photo frames
+const hold=document.createElement('canvas');hold.width=1080;hold.height=1350;{const x=hold.getContext('2d');x.fillStyle='#fdf0d0';x.fillRect(0,0,1080,1350);em(x,'📷',540,600,200);txt(x,'صورتك هنا',760,90,'#8d0d22','Rakkas',540);txt(x,'اختار صورة من الموبايل',850,42,'#555','Marhey',540)}
+im=hold;let fr=0;const f0=ph;
+ph=()=>{if(!fr)return f0();const x=$('ph').getContext('2d'),s=Math.max(1080/im.width,1350/im.height)*$('zoom').value,w=im.width*s,h=im.height*s;ox=Math.max(-(w-1080)/2,Math.min((w-1080)/2,ox));oy=Math.max(-(h-1350)/2,Math.min((h-1350)/2,oy));x.drawImage(im,(1080-w)/2+ox,(1350-h)/2+oy,w,h);
+x.beginPath();x.rect(0,0,1080,1350);x.moveTo(70,1120);x.lineTo(70,560);x.arc(540,560,470,Math.PI,0);x.lineTo(1010,1120);x.closePath();x.fillStyle=fr==1?col:'#0a1240';x.fill('evenodd');x.lineWidth=22;x.strokeStyle=fr==1?'#fff':'#ffd76a';x.stroke();
+if(fr==1){x.setLineDash([40,40]);x.strokeStyle='#d5142f';x.stroke();x.setLineDash([]);em(x,'🎅',150,1150,200);em(x,'⛄',930,1150,180);em(x,'🍭',110,150,120);em(x,'🎄',970,150,140)}else{for(let k=0;k<60;k++){const X=(k*173)%1080,Y=(k*97)%330;if(Math.hypot(X-540,Y-560)>490)star(x,X,Y,5+k%4*5,'#ffe29a')}em(x,'⭐',540,70,110);em(x,'🕯️',110,1160,150);em(x,'🎁',960,1160,140)}
+txt(x,'كل سنة وإنتم طيبين',1215,72,'#fff','Rakkas',540);txt(x,'✦ ٢٠٢٧ ✦',1305,70,'#ffe29a','Lalezar',540);x.drawImage(logo,880,230,180,180*logo.height/logo.width||210)};
+$('zoom').oninput=ph;$('studio').hidden=false;
+$('studio').insertAdjacentHTML('afterbegin','<div id="frs"><button class="s on">زينة ونور</button><button class="s">بابا نويل</button><button class="s">ليلة النجمة</button></div>');
+[...$('frs').children].forEach((bt,i,A)=>bt.onclick=()=>{A.forEach(o=>o.classList.remove('on'));bt.classList.add('on');fr=i;ph()});
+// top shortcuts, days, credit
+[[sec,'🎫 تذكرتك'],[$('wipe').parentNode,'❄️ آيتك'],[$('to').parentNode,'💌 معايدة'],[$('file').closest('section'),'📸 صورتك']].reverse().forEach(([s,t])=>{let q=$('quick');if(!q){$('count').insertAdjacentHTML('afterend','<div id="quick"></div>');q=$('quick')}const bt=document.createElement('button');bt.className='s';bt.textContent=t;bt.onclick=()=>s.scrollIntoView({behavior:'smooth'});q.prepend(bt)});
+document.querySelector('footer').innerHTML='<a href="https://pixelyaro.vercel.app/" target="_blank" rel="noopener"><img src="pixel.jpg" alt="PixelYaro"><br>إهداء من بيكسليارو - PixelYaro</a>';
+logo.onload=()=>{tk();ph()};tk();ph();
