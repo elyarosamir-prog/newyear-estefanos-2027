@@ -19,7 +19,7 @@ input[type=range]{width:100%}#tk{border:2px solid var(--g)}canvas{max-width:100%
 #snow{position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:none}#qr{width:200px;background:#fff;padding:10px;border-radius:12px;margin:10px auto;display:block}
 footer{background:#111827;padding:30px 18px calc(30px + env(safe-area-inset-bottom))}footer img{vertical-align:middle;margin:8px;max-width:60%}
 </style><link rel="stylesheet" href="extra.css"></head><body><canvas id="bg"></canvas><button id="mus" aria-label="الموسيقى">🔇</button>
-<div id="intro"><canvas id="gl"></canvas><p id="hint">حط صباعك واستنى… ولمّ النجمة</p><button id="skip" class="s">ادخل على طول</button></div>
+<div id="intro"><canvas id="gl"></canvas><img id="il" src="logo.png" alt=""><p id="hint">حط صباعك واستنى… ولمّ اللوجو</p><button id="skip" class="s">ادخل على طول</button></div>
 <div id="env" hidden><div class="card"><img src="logo.png" width="90" alt=""><h2 style="color:var(--r)" id="eto"></h2><div class="q" id="ev"></div><p id="efrom"></p><button id="open">ادخل الموقع</button></div></div>
 
 <section><div class="halo"><div class="star"></div><img class="logo" src="logo.png" alt="لوجو الخدمة"></div><h1>كل سنة وإنتم طيبين<br>٢٠٢٧</h1><p>من خدمة أول الشهداء استفانوس للشباب بقوص</p><div class="q">«كللت السنة بجودك، وآثارك تقطر دسمًا»</div><small>مزمور ٦٥: ١١</small><div class="count" id="count"></div></section>
@@ -52,13 +52,15 @@ function enter(){const i=$('intro');if(i.done)return;i.done=1;i.style.opacity=0;
 $('skip').onclick=enter;$('open').onclick=()=>$('env').hidden=true;
 // 3D star
 try{const R=new THREE.WebGLRenderer({canvas:$('gl'),alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);C.position.z=9;
-const N=2200,a=new Float32Array(N*3),b=new Float32Array(N*3),p=new Float32Array(N*3);
+const N=7000,a=new Float32Array(N*3),b=new Float32Array(N*3),p=new Float32Array(N*3);
 const pts=[...Array(10)].map((_,i)=>{const r=i%2?.9:2.4,t=i*Math.PI/5+Math.PI/2;return[r*Math.cos(t),r*Math.sin(t)]});
 for(let i=0;i<N;i++){a.set([(Math.random()-.5)*16,(Math.random()-.5)*22,(Math.random()-.5)*10],i*3);const k=Math.random()*10|0,A=pts[k],B=pts[(k+1)%10],t=Math.random(),s=Math.sqrt(Math.random()),x=(A[0]+(B[0]-A[0])*t)*s,y=(A[1]+(B[1]-A[1])*t)*s;b.set([x,y,(Math.random()-.5)*(1-s)*2.2],i*3)}
-const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(p,3));const M=new THREE.Points(G,new THREE.PointsMaterial({color:0xffd27a,size:.07,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(M);
+const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(p,3));const col=new Float32Array(N*3);for(let i=0;i<N;i++)col.set([1,.82,.48],i*3);G.setAttribute('color',new THREE.BufferAttribute(col,3));
+const li=new Image();li.onload=()=>{const c=document.createElement('canvas'),W=c.width=150,H=c.height=Math.round(150*li.height/li.width),x=c.getContext('2d');x.drawImage(li,0,0,W,H);const d=x.getImageData(0,0,W,H).data,L=[];for(let y=0;y<H;y++)for(let X=0;X<W;X++)if(d[(y*W+X)*4+3]>120)L.push([X,y]);for(let i=0;i<N;i++){const[X,y]=L[Math.random()*L.length|0],q=(y*W+X)*4;b.set([(X/W-.5)*4.6,-(y-H/2)/W*4.6,0],i*3);col.set([d[q]/255,d[q+1]/255,d[q+2]/255],i*3)}G.attributes.color.needsUpdate=true};li.src='logo.png';
+const M=new THREE.Points(G,new THREE.PointsMaterial({vertexColors:true,size:.055,transparent:true,depthWrite:false}));S.add(M);
 let h=0,k=0,fly=0,last=performance.now();$('gl').onpointerdown=()=>h=1;onpointerup=onpointercancel=()=>h=0;$('gl').oncontextmenu=e=>e.preventDefault();
-(function f(now){const d=Math.min((now-last)/1000,.05)||0;last=now;if(!fly){k=Math.max(0,Math.min(1,k+(h?d/1.8:-d/3)));if(k>=1){fly=1;$('hint').textContent='٢٠٢٧ ✨';navigator.vibrate&&navigator.vibrate(60)}}else{fly+=d;if(fly>1.6)C.position.z-=d*14;if(C.position.z<.5)enter()}
-const e=k*k*(3-2*k);for(let i=0;i<N*3;i++)p[i]=a[i]+(b[i]-a[i])*e;G.attributes.position.needsUpdate=true;M.rotation.y=Math.sin(now/900)*.45*e+(1-e)*now/9000;R.render(S,C);if(!$('intro').hidden)requestAnimationFrame(f)})(last)
+(function f(now){const d=Math.min((now-last)/1000,.05)||0;last=now;if(!fly){k=Math.max(0,Math.min(1,k+(h?d/1.8:-d/3)));if(k>=1){fly=1;$('hint').textContent='٢٠٢٧ ✨';navigator.vibrate&&navigator.vibrate(60)}}else{fly+=d;$('il').style.opacity=fly<1.7?Math.min(1,fly):0;if(fly>2.2)C.position.z-=d*14;if(C.position.z<.5)enter()}
+const e=k*k*(3-2*k);for(let i=0;i<N*3;i++)p[i]=a[i]+(b[i]-a[i])*e;G.attributes.position.needsUpdate=true;M.rotation.y=(1-e)*Math.sin(now/1500);R.render(S,C);if(!$('intro').hidden)requestAnimationFrame(f)})(last)
 }catch(e){$('hint').textContent='كل سنة وإنتم طيبين'}
 // save/share
 function save(c,n){c.toBlob(async b=>{const f=new File([b],n,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()})}
