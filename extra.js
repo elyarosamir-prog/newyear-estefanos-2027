@@ -1,8 +1,5 @@
 // 3D background
-try{const R=new THREE.WebGLRenderer({canvas:$('bg'),alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,60);C.position.z=12;R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight,false);
-const g=new THREE.BufferGeometry(),a=new Float32Array(1500);for(let i=0;i<1500;i++)a[i]=(Math.random()-.5)*26;g.setAttribute('position',new THREE.BufferAttribute(a,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.07,transparent:true,opacity:.8})));
-const O=[].map((_,i)=>{const col=[0xf2b84b,0xe0334d,0x6ea8ff][i%3],m=new THREE.Mesh(i%3==1?new THREE.BoxGeometry(.6,.6,.6):new THREE.OctahedronGeometry(.5),new THREE.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:.55}));m.position.set((i%2?1:-1)*(1.8+Math.random()*2),(Math.random()-.5)*16,-Math.random()*5);S.add(m);return m});
-(function f(t){const p=g.attributes.position;for(let i=1;i<1500;i+=3){a[i]-=.012;if(a[i]<-13)a[i]=13}p.needsUpdate=true;O.forEach((m,i)=>{m.rotation.x=t/1400+i;m.rotation.y=t/1100;m.position.y+=Math.sin(t/900+i)*.004});C.position.y=-scrollY/900;R.render(S,C);requestAnimationFrame(f)})(0)}catch(e){}
+$('bg').remove();
 // Jingle Bells (public domain) synthesised
 let ac,on=false,timer;const M='E1 E1 E2 E1 E1 E2 E1 G1 C1 D1 E4 F1 F1 F1 F1 F1 E1 E1 E1 E1 D1 D1 E1 D2 G2'.split(' '),Hz={C:523,D:587,E:659,F:698,G:784};
 function play(){let t=ac.currentTime+.1;for(const n of M){const d=n.slice(1)*.24;[1,2].forEach(h=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=Hz[n[0]]*h;v.gain.setValueAtTime(.09/h/h,t);v.gain.exponentialRampToValueAtTime(.001,t+d*.95);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)});t+=d}timer=setTimeout(play,(t-ac.currentTime)*1000)}
@@ -40,7 +37,7 @@ document.fonts.load('700 40px "Aref Ruqaa"').then(tk);tk();
 // ---- v3 ----
 // Christmas 3D objects
 try{const cv=document.createElement('canvas');cv.id='xm';cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;border-radius:0;margin:0';document.body.prepend(cv);
-const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,60);C.position.z=10;R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight,false);S.add(new THREE.AmbientLight(0xffffff,.65));const L=new THREE.DirectionalLight(0xffffff,.7);L.position.set(3,4,6);S.add(L);
+const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:false}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,60);C.position.z=10;R.setPixelRatio(1);R.setSize(innerWidth,innerHeight,false);S.add(new THREE.AmbientLight(0xffffff,.65));const L=new THREE.DirectionalLight(0xffffff,.7);L.position.set(3,4,6);S.add(L);
 const sprite=e=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='100px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,64,70);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(1,1,1);return s};
 const st=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?.22:.52,t=i*Math.PI/5;st[i?'lineTo':'moveTo'](r*Math.sin(t),r*Math.cos(t))}
 const star3=()=>new THREE.Mesh(new THREE.ExtrudeGeometry(st,{depth:.14,bevelSize:.05,bevelThickness:.05}),new THREE.MeshStandardMaterial({color:0xffc83d,emissive:0x6a4300}));
@@ -48,7 +45,7 @@ const cane=()=>{const c=document.createElement('canvas');c.width=c.height=64;con
 const ball=()=>new THREE.Mesh(new THREE.SphereGeometry(.42,20,16),new THREE.MeshPhongMaterial({color:[0xe0334d,0xf2b84b,0x4aa8ff][Math.random()*3|0],shininess:140,specular:0xffffff,transparent:true,opacity:.75}));
 const make=[ball,star3,cane,ball,()=>sprite('🧦'),()=>sprite('👢'),()=>sprite('🍬'),()=>sprite('🎄'),()=>sprite('🎁'),()=>sprite('🔔'),()=>sprite('🍭')];
 const O=[...Array(18)].map((_,i)=>{const m=make[i%make.length](),side=i%2?1:-1;m.position.set(side*(1.6+Math.random()*1.3),7-i*.8,-Math.random()*3);S.add(m);return m});
-(function f(t){O.forEach((m,i)=>{m.position.y-=.008+i%3*.003;if(m.position.y<-8)m.position.y=8;if(m.isSprite)m.material.rotation=Math.sin(t/700+i)*.25;else{m.rotation.y=t/900+i;m.rotation.z=Math.sin(t/800+i)*.3}});R.render(S,C);requestAnimationFrame(f)})(0)}catch(e){}
+let last=0;(function f(t){if(t-last<33||!$('intro').hidden||document.hidden){requestAnimationFrame(f);return}last=t;O.forEach((m,i)=>{m.position.y-=.016+i%3*.006;if(m.position.y<-8)m.position.y=8;if(m.isSprite)m.material.rotation=Math.sin(t/700+i)*.25;else{m.rotation.y=t/900+i;m.rotation.z=Math.sin(t/800+i)*.3}});R.render(S,C);requestAnimationFrame(f)})(0)}catch(e){}
 // cards: six different shapes
 const names=['🚂 تذكرة القطر','💌 جواب','🪪 بطاقة السنة','☕ قهوة ٢٠٢٧','⚽ ماتش السنة','🎁 كارت الهدية'];
 function wr(x,t,X,y,s,max,col){x.font=`700 ${s}px Amiri`;let l='';const L=[];for(const w of t.split(' ')){if(x.measureText(l+' '+w).width>max&&l){L.push(l);l=w}else l+=(l?' ':'')+w}L.push(l);L.forEach((v,i)=>txt(x,v,y+i*s*1.6,s,col,'Amiri',X))}
@@ -87,7 +84,7 @@ addEventListener('click',e=>{if(!on&&!e.target.closest('#mus'))music(true)},{onc
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(on)au.play()});
 const NT=[...document.querySelectorAll('.notes i')];let avg=0,b=0;
 (function f(t){let v=0;if(an&&on){an.getByteFrequencyData(buf);for(let i=1;i<9;i++)v+=buf[i];v/=2040}avg+=(v-avg)*.04;b=Math.max(b*.86,Math.min(1,Math.max(0,v-avg)*6));
-document.documentElement.style.setProperty('--b',b.toFixed(3));NT.forEach((n,i)=>n.style.transform=on?`translateX(${(i<4?1:-1)*(8+Math.sin(t/350+i)*8+b*26)}px)`:'');requestAnimationFrame(f)})(0);
+if(scrollY<500){const s=document.querySelector('.halo .star');s.style.scale=1+b*.3;s.style.opacity=.6+b*.4}NT.forEach((n,i)=>n.style.transform=on?`translateX(${(i<4?1:-1)*(8+Math.sin(t/350+i)*8+b*26)}px)`:'');requestAnimationFrame(f)})(0);
 // verses: each card its own, choosable
 const cvs=K.map((_,i)=>(vi+i*3)%V.length),sec=$('tk').parentNode;
 $('tk').insertAdjacentHTML('afterend','<div><button class="s" id="pr">→</button><span id="pos"></span><button class="s" id="nxc">←</button></div><select id="sel">'+V.map((v,i)=>`<option value="${i}">${v[1]} — ${v[0].slice(0,28)}…</option>`).join('')+'</select><br>');
@@ -116,11 +113,20 @@ logo.onload=()=>{tk();ph()};tk();ph();
 // ---- v5 ----
 const POS=[[835,12],[775,90],null,[820,35],[815,20],[760,150]];
 card=(c,i,v,n)=>{base4(c,i,v,n);const p=POS[i];if(p)c.getContext('2d').drawImage(logo,p[0],p[1],120,120*logo.height/logo.width||138)};
-async function wa(c,n){c.toBlob(async b=>{const f=new File([b],n,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();window.open('https://wa.me/?text='+encodeURIComponent('🎄 '+base),'_blank')})}
-$('savetk').textContent=$('shv').textContent='ابعت على واتساب 🟢';$('savetk').onclick=()=>wa($('tk'),'card-2027.png');
-$('shv').onclick=()=>{const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');x.fillStyle='#10185a';x.fillRect(0,0,900,1200);
+const ready={};
+function prep(k,c){ready[k]=null;c.toBlob(b=>ready[k]=new File([b],k+'-2027.jpg',{type:'image/jpeg'}),'image/jpeg',.9)}
+function send(k){const f=ready[k];if(!f)return;if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();window.open('https://wa.me/?text='+encodeURIComponent('🎄 '+base),'_blank')}
+$('savetk').textContent=$('shv').textContent='ابعت على واتساب 🟢';$('savetk').onclick=()=>send('card');
+const mkVerse=()=>{const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');x.fillStyle='#10185a';x.fillRect(0,0,900,1200);
 const arch=()=>{x.beginPath();x.moveTo(90,1110);x.lineTo(90,450);x.arc(450,450,360,Math.PI,0);x.lineTo(810,1110);x.closePath()};arch();const g=x.createLinearGradient(0,90,0,1110);g.addColorStop(0,'#cfe2ff');g.addColorStop(.5,'#fff');g.addColorStop(1,'#ffe9b8');x.fillStyle=g;x.fill();x.lineWidth=26;x.strokeStyle='#f2b84b';x.stroke();
 for(let k=0;k<60;k++)star(x,110+(k*173)%680,330+(k*131)%750,4+k%4*4,k%2?'#ffffff':'#f2b84b66');
-txt(x,'آيتك لسنة ٢٠٢٧',330,54,'#8d0d22','Rakkas');wr(x,'«'+wv[0]+'»',450,480,54,600,'#07103a');txt(x,wv[1],800,36,'#8d0d22','Marhey');x.drawImage(logo,370,850,160,160*logo.height/logo.width||185);txt(x,'✨ كل سنة وإنتم طيبين ✨',1172,38,'#ffe29a','Marhey');wa(c,'verse-2027.png')};
+txt(x,'آيتك لسنة ٢٠٢٧',330,54,'#8d0d22','Rakkas');wr(x,'«'+wv[0]+'»',450,480,54,600,'#07103a');txt(x,wv[1],800,36,'#8d0d22','Marhey');x.drawImage(logo,370,850,160,160*logo.height/logo.width||185);txt(x,'✨ كل سنة وإنتم طيبين ✨',1172,38,'#ffe29a','Marhey');prep('verse',c)};$('shv').onclick=()=>send('verse');
 const e5=envelope;envelope=(...a)=>{e5(...a);const E=$('env'),m=E.querySelector('img');m.className='elogo';E.querySelector('.envl').append(m)};
 document.querySelector('footer a').innerHTML='<img src="pixel.jpg" alt="PixelYaro"><span>إهداء من شركة بيكسليارو - PixelYaro إلى خدمة أول الشهداء استفانوس للشباب بقوص</span>';tk();
+
+// ---- v6 ----
+let t1,t2;const draw=tk;tk=()=>{draw();clearTimeout(t1);t1=setTimeout(()=>prep('card',$('tk')),250)};$('name').oninput=tk;logo.onload=()=>{tk();ph();mkVerse()};
+const sn6=snow;snow=()=>{sn6();clearTimeout(t2);t2=setTimeout(mkVerse,250)};$('again').onclick=snow;
+tk();document.fonts.ready.then(()=>{tk();mkVerse()});
+// sound from the first tap
+if(!P.get('to')){$('intro').insertAdjacentHTML('beforeend','<div id="gate"><img src="logo.png" alt=""><button>🔊 دوس وابدأ</button></div>');$('gate').onclick=()=>{music(true);$('gate').remove()}}

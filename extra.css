@@ -26,3 +26,4 @@ html,body{overflow-x:hidden}section:first-of-type{overflow:hidden}
 .elogo{position:absolute;bottom:6px;left:calc(50% - 32px);width:64px!important;z-index:4}
 footer{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}footer span{font-size:9.5px;display:block}footer img{height:20px!important}
 #skip{bottom:calc(72px + env(safe-area-inset-bottom))}#intro p{bottom:calc(130px + env(safe-area-inset-bottom))}
+#gate{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:22px;background:#07103a}#gate img{width:200px}#gate button{font-size:22px;padding:16px 32px}.halo .logo{animation:none;filter:none}#intro:has(#gate)~#mus,#intro:has(#gate)~#nx{display:none}
