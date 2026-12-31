@@ -36,3 +36,42 @@ $('vid').onclick=async e=>{const c=$('ph'),b=e.target;if(!c.captureStream||!wind
 r.onstop=()=>{ph();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type}));a.download='2027.'+type.split('/')[1];a.textContent='حمّل الفيديو';a.className='b';$('studio').append(a);b.disabled=false;b.textContent='نزّل فيديو ٥ ثواني'};
 r.start();const t0=performance.now();(function f(){const t=performance.now()-t0;ph();for(let k=0;k<60;k++)star(x,(k*173+Math.sin(t/500+k)*30)%1080,(k*131+t*.18*(1+k%3))%1350,7+k%4*4,k%3?'#fff':'#ffd27a');t<5000?requestAnimationFrame(f):r.stop()})()};
 document.fonts.load('700 40px "Aref Ruqaa"').then(tk);tk();
+
+// ---- v3 ----
+// Christmas 3D objects
+try{const cv=document.createElement('canvas');cv.id='xm';cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;border-radius:0;margin:0';document.body.prepend(cv);
+const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,60);C.position.z=10;R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight,false);S.add(new THREE.AmbientLight(0xffffff,.65));const L=new THREE.DirectionalLight(0xffffff,.7);L.position.set(3,4,6);S.add(L);
+const sprite=e=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='100px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,64,70);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(1,1,1);return s};
+const st=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?.22:.52,t=i*Math.PI/5;st[i?'lineTo':'moveTo'](r*Math.sin(t),r*Math.cos(t))}
+const star3=()=>new THREE.Mesh(new THREE.ExtrudeGeometry(st,{depth:.14,bevelSize:.05,bevelThickness:.05}),new THREE.MeshStandardMaterial({color:0xffc83d,emissive:0x6a4300}));
+const cane=()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,64,64);x.fillStyle='#d5142f';for(let i=-64;i<64;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i+16,0);x.lineTo(i+80,64);x.lineTo(i+64,64);x.fill()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(7,1);const V3=(a,b)=>new THREE.Vector3(a,b,0);return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(.1,-.8),V3(.1,0),V3(.1,.45),V3(-.12,.72),V3(-.4,.6),V3(-.45,.35)]),50,.11,10),new THREE.MeshStandardMaterial({map:t}))};
+const make=[star3,cane,()=>sprite('🧦'),()=>sprite('👢'),()=>sprite('🍬'),()=>sprite('🎄'),()=>sprite('🎁'),()=>sprite('🔔'),()=>sprite('🍭')];
+const O=[...Array(18)].map((_,i)=>{const m=make[i%9](),side=i%2?1:-1;m.position.set(side*(1.6+Math.random()*1.3),7-i*.8,-Math.random()*3);S.add(m);return m});
+(function f(t){O.forEach((m,i)=>{m.position.y-=.008+i%3*.003;if(m.position.y<-8)m.position.y=8;if(m.isSprite)m.material.rotation=Math.sin(t/700+i)*.25;else{m.rotation.y=t/900+i;m.rotation.z=Math.sin(t/800+i)*.3}});R.render(S,C);requestAnimationFrame(f)})(0)}catch(e){}
+// cards: six different shapes
+const names=['🚂 تذكرة القطر','💌 جواب','🪪 بطاقة السنة','☕ قهوة ٢٠٢٧','⚽ ماتش السنة','🎁 كارت الهدية'];
+function wr(x,t,X,y,s,max,col){x.font=`700 ${s}px Amiri`;let l='';const L=[];for(const w of t.split(' ')){if(x.measureText(l+' '+w).width>max&&l){L.push(l);l=w}else l+=(l?' ':'')+w}L.push(l);L.forEach((v,i)=>txt(x,v,y+i*s*1.6,s,col,'Amiri',X))}
+function box(x,X,Y,w,h,r,c){x.fillStyle=c;x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.fill()}
+const em=(x,e,X,Y,s)=>txt(x,e,Y,s,'#000','serif',X);
+card=(c,i,v,n)=>{c.width=1000;c.height=760;const x=c.getContext('2d'),who=n||'........',q='«'+v[0]+'»',T=(t,X,y,s,col,f)=>txt(x,t,y,s,col,f||'Marhey',X);
+box(x,0,0,1000,760,46,['#fdf0d0','#b3132b','#0f4c5c','#4a2c1d','#127a3e','#5b1a78'][i]);
+if(i==0){box(x,0,0,1000,150,46,'#8d0d22');T('قطر الصعيد السريع',500,98,58,'#ffe29a','Rakkas');em(x,'🚂',110,105,80);em(x,'🎄',890,105,80);T('من: ٢٠٢٦',790,235,44,'#8d0d22');T('إلى: ٢٠٢٧',210,235,44,'#0d6b4f');T('⟵',500,235,50,'#333');T('الراكب: '+who,500,330,46,'#07103a');wr(x,q,500,430,48,820,'#3b2410');T(v[1],500,620,32,'#8d0d22');x.setLineDash([14,14]);x.strokeStyle='#8d0d22';x.lineWidth=4;x.beginPath();x.moveTo(40,660);x.lineTo(960,660);x.stroke();x.setLineDash([]);T('الدرجة: نعمة  •  الرصيف: رجاء  •  الكرسي: جنبه',500,720,30,'#333')}
+if(i==1){for(let X=-40;X<1040;X+=80){box(x,X,0,40,24,4,'#fff');box(x,X,736,40,24,4,'#fff')}box(x,60,70,880,620,20,'#fffaf0');box(x,90,100,150,180,8,'#1b3f9c');em(x,'🕊️',165,210,90);T('طابع ٢٠٢٧',165,262,22,'#fff');T('إلى الغالي',600,160,34,'#888');T(who,600,240,60,'#b3132b','Rakkas');wr(x,q,500,390,50,780,'#1d2a55');T(v[1],500,590,32,'#b3132b');T('المرسل: السما ❤',300,655,30,'#555')}
+if(i==2){box(x,40,120,920,600,30,'#f4fbff');T('بطاقة شخصية لسنة ٢٠٢٧',500,85,46,'#fff','Rakkas');box(x,690,160,230,270,20,'#cfe6f0');logo.complete&&x.drawImage(logo,715,170,180,207);T('الاسم',370,200,28,'#777');T(who,370,265,52,'#0f4c5c');T('المهنة: ابن الملك 👑',370,340,32,'#333');T('الصلاحية: طول العمر',370,400,32,'#333');wr(x,q,500,500,44,840,'#0f4c5c');T(v[1],500,680,30,'#b3132b')}
+if(i==3){em(x,'☕',500,150,120);T('قهوة ٢٠٢٧',500,235,62,'#ffdca8','Rakkas');box(x,80,270,840,440,30,'#fff4e2');T('طلبك يا '+who,500,345,42,'#4a2c1d');wr(x,q,500,440,46,760,'#2b1608');T(v[1],500,620,30,'#a0521c');T('المشروب: فرح سادة  •  الحساب: مدفوع',500,680,28,'#555')}
+if(i==4){x.strokeStyle='#ffffff55';x.lineWidth=5;x.strokeRect(30,30,940,700);x.beginPath();x.arc(500,380,150,0,7);x.stroke();T('ماتش السنة',500,110,60,'#fff','Rakkas');box(x,150,145,700,120,24,'#07103a');T('إنت  ٣٦٥  —  ٠  اليأس',500,225,50,'#ffe29a','Lalezar');T('الكابتن: '+who+' ⚽',500,340,44,'#fff');box(x,70,385,860,265,24,'#ffffffee');wr(x,q,500,465,44,780,'#0b4d27');T(v[1],500,705,30,'#ffe29a')}
+if(i==5){box(x,455,0,90,760,0,'#f2b84b');box(x,60,130,880,560,34,'#fff');em(x,'🎀',500,145,150);T('هدية متغلفة باسم',500,250,32,'#888');T(who,500,335,62,'#5b1a78','Rakkas');wr(x,q,500,450,48,780,'#2a0a3a');T(v[1],500,640,32,'#b3132b');em(x,'🎄',130,660,90);em(x,'🍬',870,660,80)}
+T('خدمة أول الشهداء استفانوس للشباب بقوص',500,i==1?718:743,20,[1,2,3,4,5].includes(i)?'#fff':'#8d0d22')};
+$('styles').innerHTML=names.map((k,i)=>`<button class="s${i?'':' on'}">${k}</button>`).join('');st=0;[...$('styles').children].forEach((b,i,A)=>b.onclick=()=>{A.forEach(o=>o.classList.remove('on'));b.classList.add('on');st=i;tk()});
+$('shv').onclick=()=>{const c=document.createElement('canvas');card(c,1,wv,'');save(c,'verse-2027.png')};
+// photo frame
+ph=()=>{if(!im)return;const x=$('ph').getContext('2d'),s=Math.max(1080/im.width,1350/im.height)*$('zoom').value,w=im.width*s,h=im.height*s;ox=Math.max(-(w-1080)/2,Math.min((w-1080)/2,ox));oy=Math.max(-(h-1350)/2,Math.min((h-1350)/2,oy));x.drawImage(im,(1080-w)/2+ox,(1350-h)/2+oy,w,h);
+x.strokeStyle=col;x.lineWidth=36;x.strokeRect(18,18,1044,1314);x.strokeStyle='#ffd76a';x.lineWidth=8;x.strokeRect(44,44,992,1262);
+x.strokeStyle='#1d5c32';x.lineWidth=14;x.beginPath();for(let X=0;X<=1080;X+=20)x.lineTo(X,60+Math.abs(Math.sin(X/110))*55);x.stroke();for(let X=55;X<1080;X+=115){const y=82+Math.abs(Math.sin(X/110))*55;x.save();x.shadowColor=x.fillStyle=['#ff4d5e','#ffd23f','#4dd2ff','#7dff8a'][(X/115|0)%4];x.shadowBlur=30;x.beginPath();x.ellipse(X,y,14,22,0,0,7);x.fill();x.restore()}
+const g=x.createLinearGradient(0,1000,0,1350);g.addColorStop(0,col+'00');g.addColorStop(.55,col+'ee');x.fillStyle=g;x.fillRect(22,1000,1036,328);
+em(x,'🎄',130,1110,190);em(x,'🎁',960,1110,130);em(x,'🧦',80,300,110);em(x,'🔔',1000,300,100);em(x,'🍭',985,960,90);
+txt(x,'كل سنة وإنتم طيبين',1215,70,'#fff','Rakkas',540);txt(x,'✦ ٢٠٢٧ ✦',1300,70,'#ffe29a','Lalezar',540);x.drawImage(logo,40,1175,130,150)};
+$('zoom').oninput=ph;
+// share without QR, small dedication
+$('qr2').remove();$('share').insertAdjacentHTML('afterend','<a class="b" target="_blank" href="https://wa.me/?text='+encodeURIComponent('🎄 كل سنة وإنتم طيبين\n'+base)+'">واتساب</a><button id="cp2">انسخ اللينك</button>');$('cp2').onclick=e=>copy(base,e.target);
+['Rakkas','Marhey','Lalezar','Amiri'].forEach(f=>document.fonts.load('700 40px '+f,'سنة').then(()=>{tk();ph()}));tk();
