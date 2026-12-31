@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>كل سنة وإنتم طيبين ٢٠٢٧</title><meta property="og:title" content="كل سنة وإنتم طيبين ٢٠٢٧"><meta property="og:description" content="تهنئة خدمة أول الشهداء استفانوس للشباب بقوص">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Lalezar&family=Cairo:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{--n:#07103a;--r:#b3132b;--g:#f2b84b;--c:#fff6e3}*{box-sizing:border-box}
 body{margin:0;background:var(--n);color:#fff;font:500 16px/1.8 Cairo,Tahoma,sans-serif;text-align:center;overflow-x:hidden}
@@ -18,11 +18,11 @@ input[type=range]{width:100%}#tk{border:2px solid var(--g)}canvas{max-width:100%
 #wipe{position:relative;height:230px;border-radius:18px;overflow:hidden;background:var(--c);color:var(--n);display:grid;place-items:center;padding:16px}
 #snow{position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:none}#qr{width:200px;background:#fff;padding:10px;border-radius:12px;margin:10px auto;display:block}
 footer{background:#111827;padding:30px 18px calc(30px + env(safe-area-inset-bottom))}footer img{vertical-align:middle;margin:8px;max-width:60%}
-</style></head><body>
+</style><link rel="stylesheet" href="extra.css"></head><body><canvas id="bg"></canvas><button id="mus" aria-label="الموسيقى">🔇</button>
 <div id="intro"><canvas id="gl"></canvas><p id="hint">حط صباعك واستنى… ولمّ النجمة</p><button id="skip" class="s">ادخل على طول</button></div>
 <div id="env" hidden><div class="card"><img src="logo.png" width="90" alt=""><h2 style="color:var(--r)" id="eto"></h2><div class="q" id="ev"></div><p id="efrom"></p><button id="open">ادخل الموقع</button></div></div>
 
-<section><img class="logo" src="logo.png" alt="لوجو الخدمة"><h1>كل سنة وإنتم طيبين<br>٢٠٢٧</h1><p>من خدمة أول الشهداء استفانوس للشباب بقوص</p><div class="q">«كللت السنة بجودك، وآثارك تقطر دسمًا»</div><small>مزمور ٦٥: ١١</small><div class="count" id="count"></div></section>
+<section><div class="halo"><div class="star"></div><img class="logo" src="logo.png" alt="لوجو الخدمة"></div><h1>كل سنة وإنتم طيبين<br>٢٠٢٧</h1><p>من خدمة أول الشهداء استفانوس للشباب بقوص</p><div class="q">«كللت السنة بجودك، وآثارك تقطر دسمًا»</div><small>مزمور ٦٥: ١١</small><div class="count" id="count"></div></section>
 
 <section><h2>تذكرتك لـ ٢٠٢٧</h2><input type="text" id="name" maxlength="24" placeholder="اكتب اسمك">
 <div id="styles"><button class="s on">قطر الصعيد</button><button class="s">جواب</button><button class="s">نتيجة الحيطة</button></div><canvas id="tk" width="900" height="760"></canvas><button id="next">آية تانية</button><button id="savetk">احفظ أو ابعت</button></section>
@@ -36,7 +36,7 @@ footer{background:#111827;padding:30px 18px calc(30px + env(safe-area-inset-bott
 <button class="s on" data-c="#b3132b">أحمر</button><button class="s" data-c="#07103a">أزرق</button><button class="s" data-c="#b98212">دهبي</button><br><button id="saveph">احفظ الصورة</button></div></section>
 
 <section><h2>شارك الموقع</h2><img id="qr2" alt="QR الموقع" style="width:200px;background:#fff;padding:10px;border-radius:12px"><br><button id="share">شارك</button></section>
-<footer><p>إهداء من شركة بيكسليارو PixelYaro<br>إلى خدمة أول الشهداء استفانوس للشباب بقوص</p><img src="logo.png" width="90" alt=""><img src="pixel.jpg" width="240" alt="PixelYaro"><p><small>تنفيذ شركة بيكسليارو PixelYaro</small></p></footer>
+<footer><p>إهداء من شركة بيكسليارو PixelYaro<br>إلى خدمة أول الشهداء استفانوس للشباب بقوص</p><img src="logo.png" width="90" alt=""><img src="pixel.jpg" width="240" alt="PixelYaro"></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -89,5 +89,6 @@ $('ph').onpointerdown=e=>{pt=[e.clientX,e.clientY];e.target.setPointerCapture(e.
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-c]').forEach(o=>o.classList.remove('on'));b.classList.add('on');col=b.dataset.c;ph()});$('saveph').onclick=()=>save($('ph'),'photo-2027.png');
 snow();tk();document.fonts.ready.then(()=>{tk();snow()});logo.onload=tk;
 </script>
+<script src="extra.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body></html>

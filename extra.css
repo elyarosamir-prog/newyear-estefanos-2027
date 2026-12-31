@@ -1,0 +1,13 @@
+html{background:radial-gradient(circle at 50% 0,#2a1a6b,#07103a 55%,#04071f)}body{background:transparent}#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;margin:0;border-radius:0;pointer-events:none}
+h1,h2{font-family:'Aref Ruqaa',serif;text-shadow:0 0 18px #f2b84b99}h1{font-size:40px}h2{font-size:31px}.q{font-family:Amiri,serif}
+section:not(:first-of-type){background:#ffffff0d;border:1px solid #f2b84b55;border-radius:28px;margin:22px auto;width:calc(100% - 20px);padding:28px 14px;box-shadow:inset 0 0 40px #f2b84b14}
+button,.b{background:linear-gradient(180deg,#ffe29a,#e8a22c);box-shadow:0 4px 0 #9a6512,0 8px 18px #0007}button.s{background:#ffffff14;box-shadow:none}button.on{background:linear-gradient(180deg,#e0334d,#8d0d22)}
+.halo{position:relative;display:inline-block;margin-top:40px}.halo .logo{filter:drop-shadow(0 0 22px #ffd27acc);animation:fl 4s ease-in-out infinite}
+.star{position:absolute;top:-52px;left:calc(50% - 32px);width:64px;height:64px;background:#ffe08a;clip-path:polygon(50% 0,59% 39%,100% 50%,59% 61%,50% 100%,41% 61%,0 50%,41% 39%);animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(1.35) rotate(45deg);filter:brightness(1.4)}}@keyframes fl{50%{transform:translateY(-8px)}}
+.count div{border-radius:50%;width:88px;height:88px;border:3px solid var(--g);box-shadow:0 0 18px #f2b84b88,inset 0 0 18px #f2b84b55;line-height:1.3;display:grid;place-content:center}.count b{font:34px Lalezar,Cairo}
+#tk{box-shadow:0 14px 34px #000a;border:0}#wipe{height:330px;border:6px solid #8a5a2b;box-shadow:0 0 30px #f2b84b66;background:radial-gradient(#fff,#ffe9b8)}#wipe img{width:80px}#snow{height:100%}
+#mus{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:12;width:50px;height:50px;border-radius:50%;padding:0;font-size:22px}
+.envl{position:relative;width:280px;height:190px;margin:110px auto 20px;background:#b3132b;border-radius:8px}.envl:after{content:"";position:absolute;inset:0;background:#d42a43;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{position:absolute;inset:0 0 auto;height:105px;background:#8d0d22;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.7s;z-index:3}.paper{position:absolute;left:14px;right:14px;top:12px;height:165px;background:var(--c);color:var(--n);border-radius:8px;padding:10px;transition:1s .5s;z-index:1;overflow:hidden;font:700 17px/1.8 Amiri}
+.envl.o .flap{transform:rotateX(180deg);z-index:0}.envl.o .paper{transform:translateY(-105px)}
